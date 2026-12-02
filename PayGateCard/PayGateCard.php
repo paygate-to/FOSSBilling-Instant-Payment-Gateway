@@ -18,7 +18,7 @@ use Pimple\Container;
 
 class Payment_Adapter_PayGateCard extends Payment_AdapterAbstract implements FOSSBilling\InjectionAwareInterface
 {
-    public const MODULE_VERSION = '1.0.0';
+    public const MODULE_VERSION = '1.0.1';
     private const TX_TYPE = 'PayGate.to card';
 
     /** Native coins a card payout can arrive in => their PayGate.to coin path (priced via info.php). */
