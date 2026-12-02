@@ -15,7 +15,7 @@ Instant FOSSBilling payment gateway to accept credit or debit cards, Google Pay 
   - every callback URL is signed with your installation's secret;
   - repeated confirmations are ignored;
   - the payout must go to your wallet, and the amount received is compared with the invoice total.
-- Works with your own checkout domain and a free dedicated API endpoint ([custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/)).
+- Requires your own checkout domain and a free dedicated API endpoint ([custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/)). The shared api.paygate.to and checkout.paygate.to no longer accept store payments.
 - Fees: **1% + provider fees**.
 
 📘 **Step-by-step guide:** [https://paygate.to/instant-payment-gateway/fossbilling/](https://paygate.to/instant-payment-gateway/fossbilling/)
@@ -57,10 +57,11 @@ Instant FOSSBilling payment gateway to accept credit or debit cards, Google Pay 
    |---|---|
    | Payment Gateway Title | The name clients see, e.g. "Credit / debit card" |
    | USDC (Polygon) wallet for payouts (required) | Your Polygon address (`0x...`) |
-   | Provider | Leave empty for the hosted page with every available provider (recommended). Enter a provider id such as `wert` or `stripe` to send clients straight to it ([provider list](https://api.paygate.to/control/provider-status)). |
+   | Provider | Leave empty for the hosted page with every available provider (recommended). Enter a provider id such as `wert` or `stripe` to send clients straight to it ([provider list](https://paygate.to/docs/payment-gateway-api/#list-all-providers)). |
    | Fees tolerance | Share of the invoice total (in USD) that must arrive for the invoice to be paid. Default 60%, because card providers take their fee from the payment. Raise it if your clients mostly use low-fee providers. |
-   | Dedicated API endpoint | Optional: your free endpoint, e.g. `api-yourshop-1a2b3c.paygate.to` |
-   | Checkout domain, colour, logo URL | Optional white-label settings for the hosted page |
+   | Dedicated API endpoint | Required: your free endpoint, e.g. `api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to`, or your own API domain |
+   | Checkout domain | Required: your own checkout domain, e.g. `checkout.yourdomain.com` |
+   | Colour, logo URL | Optional white-label settings for the hosted page |
 
    Then switch on **Enabled** and **Allow One Time Payments**, and click **Update Gateway** (**Update** on FOSSBilling 0.7).
 6. **Test with an invoice.** The client opens the invoice, chooses the card payment method, and is sent to the secure payment page. When the payment is confirmed, the invoice is marked **Paid** automatically.
