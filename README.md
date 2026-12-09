@@ -21,7 +21,7 @@ Instant FOSSBilling payment gateway to accept credit or debit cards, Google Pay 
 
 📘 **Step-by-step guide:** [https://paygate.to/instant-payment-gateway/fossbilling/](https://paygate.to/instant-payment-gateway/fossbilling/)
 
-![Card gateway settings in FOSSBilling](screenshots/settings.png)
+![Card gateway settings in FOSSBilling: USDC (Polygon) wallet, dedicated API endpoint and checkout domain](screenshots/settings.png)
 
 ## Requirements
 
@@ -30,6 +30,7 @@ Instant FOSSBilling payment gateway to accept credit or debit cards, Google Pay 
 - Access to your server files (FTP/SFTP or your hosting File Manager).
 - FOSSBilling must be reachable at its public **https** address, because payment confirmations are sent to `https://your-site/ipn.php`.
 - A USDC (Polygon) wallet address.
+- A free [dedicated API endpoint](https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint) and your own checkout domain, or the free `workers.dev` address of a Cloudflare worker if you have no domain ([custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/), [no-domain setup](https://paygate.to/white-label-api-custom-domain-guide/#no-domain)).
 
 ## Installation
 
