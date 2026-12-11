@@ -65,6 +65,7 @@ class Payment_Adapter_PayGateCard extends Payment_AdapterAbstract implements FOS
                 'provider' => [
                     'text', [
                         'label' => 'Provider (optional)',
+                        'required' => false,
                         'description' => 'Leave empty to show the hosted page, which lists every provider that works for the customer\'s country, amount and currency (recommended). Enter a provider id such as `wert`, `stripe` or `transak` to send customers straight to it. [Provider ids and status](https://paygate.to/docs/payment-gateway-api/#list-all-providers)',
                     ],
                 ],
@@ -77,7 +78,7 @@ class Payment_Adapter_PayGateCard extends Payment_AdapterAbstract implements FOS
                             '0.70' => '70%',
                             '0.80' => '80%',
                             '0.90' => '90%',
-                            '0' => 'Disabled: accept any amount',
+                            '0.00' => 'Disabled: accept any amount', // not '0': FOSSBilling 0.7 pre-selects a '0' option on a new gateway
                         ],
                     ],
                 ],
@@ -96,12 +97,14 @@ class Payment_Adapter_PayGateCard extends Payment_AdapterAbstract implements FOS
                 'theme' => [
                     'text', [
                         'label' => 'Checkout colour (optional)',
+                        'required' => false,
                         'description' => 'Hex code or CSS colour name for the hosted page, for example #7c3aed.',
                     ],
                 ],
                 'logo_url' => [
                     'text', [
                         'label' => 'Checkout logo URL (optional)',
+                        'required' => false,
                         'description' => 'Your logo on the hosted page (https URL).',
                     ],
                 ],
